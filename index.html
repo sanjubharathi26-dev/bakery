@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Sri Venkateswara Bakery</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍞</text></svg>"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ============================================================
+     AUTH PAGE
+     ============================================================ -->
+<div id="auth-page" class="page active">
+  <div class="auth-left">
+    <div class="brand-logo">🍞</div>
+    <div class="brand-title">Sri Venkateswara<br>Bakery</div>
+    <div class="brand-sub">Est. 1995 · Coimbatore</div>
+    <div class="brand-features">
+      <div class="brand-feature"><span class="fi">🥐</span><span class="ft">Fresh Baked Daily</span></div>
+      <div class="brand-feature"><span class="fi">🧁</span><span class="ft">30+ Bakery Items</span></div>
+      <div class="brand-feature"><span class="fi">🍹</span><span class="ft">Fresh Fruit Juices</span></div>
+      <div class="brand-feature"><span class="fi">☕</span><span class="ft">Filter Coffee &amp; Chai</span></div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-target="login-wrap">Sign In</button>
+      <button class="auth-tab"        data-target="register-wrap">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="auth-form active" id="login-wrap">
+      <div class="form-title">Welcome Back! 👋</div>
+      <div class="form-subtitle">Sign in to your account to order delicious food</div>
+      <div class="error-msg" id="login-error"></div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password"/>
+      </div>
+      <button class="btn-primary" id="login-btn">🔑 &nbsp;Sign In</button>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="auth-form" id="register-wrap">
+      <div class="form-title">Create Account 🎉</div>
+      <div class="form-subtitle">Join us and enjoy fresh bakes &amp; juices</div>
+      <div class="error-msg"   id="reg-error"></div>
+      <div class="success-msg" id="reg-success"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Your full name"/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="reg-email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="reg-phone" placeholder="+91 98765 43210"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Min. 6 characters"/>
+      </div>
+      <button class="btn-primary" id="register-btn">🚀 &nbsp;Create Account</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     DASHBOARD PAGE
+     ============================================================ -->
+<div id="dashboard-page" class="page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo">🍞</div>
+      <div class="nav-name">Sri Venkateswara Bakery<span>Coimbatore · Est. 1995</span></div>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-user">Hello, <span id="nav-username">User</span>!</div>
+      <button class="cart-btn" id="cart-btn">🛒 Cart<span class="cart-count" id="cart-count">0</span></button>
+      <button class="logout-btn" id="logout-btn">🚪 Logout</button>
+    </div>
+  </nav>
+
+  <!-- FIREBASE SETUP INFO (shown until real config is entered) -->
+  <div class="firebase-info" id="firebase-info" style="display:none;">
+    <div class="fi-icon">🔥</div>
+    <div class="fi-text">
+      <h4>Firebase Connected</h4>
+      <p>Your app is using Firebase. Users are stored in <code>Authentication</code> and orders in <code>Firestore → orders</code> collection.</p>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <div class="hero-banner">
+    <div class="hero-text">
+      <h1>Freshly Baked,<br>Lovingly Served 🍰</h1>
+      <p>Explore our wide range of baked goods, snacks, cakes, and fresh fruit juices — made with the finest ingredients every single day.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="sn">34+</div><div class="sl">Menu Items</div></div>
+      <div class="hero-stat"><div class="sn">5</div><div class="sl">Categories</div></div>
+      <div class="hero-stat"><div class="sn">₹8</div><div class="sl">Starts From</div></div>
+    </div>
+  </div>
+
+  <!-- CATEGORY FILTERS -->
+  <div class="category-section">
+    <h2>What are you craving?</h2>
+    <div class="category-filters">
+      <button class="cat-btn active" data-cat="all">🍽️ All Items</button>
+      <button class="cat-btn"        data-cat="bakery">🥐 Bakery</button>
+      <button class="cat-btn"        data-cat="snacks">🥟 Snacks</button>
+      <button class="cat-btn"        data-cat="cakes">🎂 Cakes</button>
+      <button class="cat-btn"        data-cat="juices">🍹 Juices</button>
+      <button class="cat-btn"        data-cat="beverages">☕ Beverages</button>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section class="menu-section">
+    <div class="section-header">
+      <div class="section-title">Our Menu</div>
+      <div class="items-count" id="items-count">34 items</div>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+  </section>
+
+  <footer>
+    <strong>Sri Venkateswara Bakery</strong> · Coimbatore, Tamil Nadu &nbsp;|&nbsp;
+    📞 044-2345-6789 &nbsp;|&nbsp; ❤️ Made with love since 1995
+  </footer>
+</div>
+
+
+<!-- ============================================================
+     CART PANEL
+     ============================================================ -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h3>🛒 Your Order</h3>
+    <button class="close-cart" id="close-cart-btn">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty"><div class="empty-icon">🛒</div><div>Your cart is empty</div><div style="font-size:.78rem;color:#aaa">Add items from the menu!</div></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total Amount</span>
+      <span class="cart-total-amount">₹<span id="cart-total">0</span></span>
+    </div>
+    <button class="checkout-btn" id="checkout-btn">✅ Place Order</button>
+    <button class="clear-cart-btn" id="clear-cart-btn">🗑️ Clear Cart</button>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     ORDER SUCCESS MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal-box">
+    <div class="modal-icon">🎉</div>
+    <div class="modal-title">Order Placed!</div>
+    <div class="modal-msg">
+      Order <strong id="order-id"></strong> confirmed!<br>
+      Total: <strong id="order-total-modal"></strong><br><br>
+      Ready shortly! Thank you for choosing<br>
+      <strong>Sri Venkateswara Bakery</strong> 🍞
+    </div>
+    <button class="modal-btn" id="order-modal-ok">Continue Shopping</button>
+  </div>
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+
+<!-- ============================================================
+     FIREBASE SDK (v9 compat)
+     ============================================================ -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+/* ============================================================
+   🔥 FIREBASE CONFIGURATION
+   ➡ Replace the values below with YOUR Firebase project config.
+   How to get it:
+   1. Go to https://console.firebase.google.com
+   2. Create / open your project
+   3. Project Settings → Your apps → Web app → Copy firebaseConfig
+   ============================================================ */
+  const firebaseConfig = {
+
+    apiKey: "AIzaSyCouiDTsSDFpLld5Z7nC28-Ddv0LKNegPo",
+
+    authDomain: "bakery-web-ce580.firebaseapp.com",
+
+    projectId: "bakery-web-ce580",
+
+    storageBucket: "bakery-web-ce580.firebasestorage.app",
+
+    messagingSenderId: "667923826788",
+
+    appId: "1:667923826788:web:83912914af65802a15b771"
+
+  };
+
+
+/* ---- Initialize Firebase ---- */
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db   = firebase.firestore();
+
+/* ============================================================
+   MENU DATA
+   ============================================================ */
+const MENU = [
+  // BAKERY
+  {id:1,  name:'Butter Bun',        emoji:'🥐', price:12,  cat:'bakery',    desc:'Soft & fluffy butter bun, fresh from oven',       badge:'Veg',     bc:'veg'},
+  {id:2,  name:'Khari Biscuit',     emoji:'🍪', price:8,   cat:'bakery',    desc:'Crispy flaky puff pastry biscuit',                badge:'Veg',     bc:'veg'},
+  {id:3,  name:'Osmania Biscuit',   emoji:'🍪', price:10,  cat:'bakery',    desc:'Hyderabadi style soft sweet biscuit',             badge:'Veg',     bc:'veg'},
+  {id:4,  name:'Bread Loaf',        emoji:'🍞', price:35,  cat:'bakery',    desc:'Whole wheat sandwich bread loaf (400g)',          badge:'Veg',     bc:'veg'},
+  {id:5,  name:'Cream Roll',        emoji:'🧁', price:20,  cat:'bakery',    desc:'Puff pastry filled with sweet cream',             badge:'Veg',     bc:'veg'},
+  {id:6,  name:'Plum Cake',         emoji:'🍰', price:60,  cat:'bakery',    desc:'Rich fruit plum cake slice, moist & dense',      badge:'Veg',     bc:'veg'},
+  {id:7,  name:'Coconut Macaroon',  emoji:'🍩', price:15,  cat:'bakery',    desc:'Crispy coconut cookies, melt-in-mouth',           badge:'Veg',     bc:'veg'},
+  {id:8,  name:'Rusk (Pack)',       emoji:'🍞', price:30,  cat:'bakery',    desc:'Double-baked crispy rusk, perfect for chai',      badge:'Veg',     bc:'veg'},
+  // SNACKS
+  {id:9,  name:'Samosa',            emoji:'🥟', price:15,  cat:'snacks',    desc:'Crispy fried potato & peas samosa',               badge:'Veg',     bc:'veg'},
+  {id:10, name:'Veg Puff',          emoji:'🥐', price:18,  cat:'snacks',    desc:'Flaky pastry filled with spiced vegetables',      badge:'Veg',     bc:'veg'},
+  {id:11, name:'Egg Puff',          emoji:'🥐', price:22,  cat:'snacks',    desc:'Flaky pastry with boiled egg & masala',           badge:'Non-Veg', bc:''},
+  {id:12, name:'Chicken Puff',      emoji:'🥐', price:28,  cat:'snacks',    desc:'Puff pastry stuffed with spiced chicken',         badge:'Non-Veg', bc:''},
+  {id:13, name:'Vada',              emoji:'🍩', price:12,  cat:'snacks',    desc:'Deep fried urad dal vada with chutney',           badge:'Veg',     bc:'veg'},
+  {id:14, name:'Bread Pakoda',      emoji:'🍞', price:20,  cat:'snacks',    desc:'Bread filled with potato, dipped & fried',        badge:'Veg',     bc:'veg'},
+  {id:15, name:'Masala Sandwich',   emoji:'🥪', price:35,  cat:'snacks',    desc:'Toasted sandwich with mint chutney & veggies',    badge:'Veg',     bc:'veg'},
+  {id:16, name:'Egg Sandwich',      emoji:'🥪', price:45,  cat:'snacks',    desc:'Grilled egg & cheese sandwich',                   badge:'Non-Veg', bc:''},
+  // CAKES
+  {id:17, name:'Chocolate Pastry',  emoji:'🍫', price:55,  cat:'cakes',     desc:'Rich dark chocolate layer pastry',                badge:'Veg',     bc:'veg'},
+  {id:18, name:'Black Forest',      emoji:'🍰', price:70,  cat:'cakes',     desc:'Classic black forest with cherry & cream',        badge:'Veg',     bc:'veg'},
+  {id:19, name:'Butterscotch',      emoji:'🍰', price:65,  cat:'cakes',     desc:'Creamy butterscotch pastry with caramel bits',    badge:'Veg',     bc:'veg'},
+  {id:20, name:'Pineapple Cake',    emoji:'🍍', price:60,  cat:'cakes',     desc:'Fresh pineapple slice with white cream',          badge:'Veg',     bc:'veg'},
+  {id:21, name:'Mango Cake',        emoji:'🥭', price:65,  cat:'cakes',     desc:'Seasonal mango flavoured sponge cake',            badge:'Veg',     bc:'veg'},
+  {id:22, name:'Red Velvet',        emoji:'🎂', price:75,  cat:'cakes',     desc:'Velvety red cake with cream cheese frosting',     badge:'Veg',     bc:'veg'},
+  // JUICES
+  {id:23, name:'Mango Juice',       emoji:'🥭', price:40,  cat:'juices',    desc:'Fresh Alphonso mango juice, chilled',             badge:'Veg',     bc:'veg'},
+  {id:24, name:'Orange Juice',      emoji:'🍊', price:35,  cat:'juices',    desc:'Freshly squeezed orange juice',                   badge:'Veg',     bc:'veg'},
+  {id:25, name:'Watermelon Juice',  emoji:'🍉', price:30,  cat:'juices',    desc:'Cool & sweet watermelon juice',                   badge:'Veg',     bc:'veg'},
+  {id:26, name:'Pomegranate',       emoji:'🍈', price:55,  cat:'juices',    desc:'Rich pomegranate juice, antioxidant rich',        badge:'Veg',     bc:'veg'},
+  {id:27, name:'Pineapple Juice',   emoji:'🍍', price:38,  cat:'juices',    desc:'Tangy fresh pineapple juice',                     badge:'Veg',     bc:'veg'},
+  {id:28, name:'Mixed Fruit',       emoji:'🍹', price:45,  cat:'juices',    desc:'Blend of seasonal fruits with a twist',           badge:'Veg',     bc:'veg'},
+  {id:29, name:'Sugarcane Juice',   emoji:'🌿', price:25,  cat:'juices',    desc:'Fresh pressed sugarcane with lemon & ginger',     badge:'Veg',     bc:'veg'},
+  {id:30, name:'Coconut Water',     emoji:'🥥', price:35,  cat:'juices',    desc:'Natural tender coconut water',                    badge:'Veg',     bc:'veg'},
+  // BEVERAGES
+  {id:31, name:'Masala Chai',       emoji:'☕', price:18,  cat:'beverages', desc:'Spiced Indian tea with ginger & cardamom',        badge:'Veg',     bc:'veg'},
+  {id:32, name:'Filter Coffee',     emoji:'☕', price:20,  cat:'beverages', desc:'South Indian filter coffee, strong & aromatic',   badge:'Veg',     bc:'veg'},
+  {id:33, name:'Cold Coffee',       emoji:'🧋', price:45,  cat:'beverages', desc:'Creamy blended cold coffee with ice cream',       badge:'Veg',     bc:'veg'},
+  {id:34, name:'Badam Milk',        emoji:'🥛', price:40,  cat:'beverages', desc:'Hot/cold almond milk with saffron',               badge:'Veg',     bc:'veg'},
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let cart        = JSON.parse(localStorage.getItem('svb_cart') || '[]');
+let currentCat  = 'all';
+let currentUser = null;
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function showToast(msg, icon='✅') {
+  const t = document.getElementById('toast');
+  t.innerHTML = `<span>${icon}</span> ${msg}`;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+function setLoading(btnId, loading, defaultText) {
+  const btn = document.getElementById(btnId);
+  btn.disabled = loading;
+  btn.innerHTML = loading
+    ? `<span class="loader"></span> Please wait…`
+    : defaultText;
+}
+
+/* ============================================================
+   AUTH — TABS
+   ============================================================ */
+document.querySelectorAll('.auth-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.auth-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+
+/* ============================================================
+   FIREBASE AUTH — REGISTER
+   ============================================================ */
+document.getElementById('register-btn').addEventListener('click', async () => {
+  const name     = document.getElementById('reg-name').value.trim();
+  const email    = document.getElementById('reg-email').value.trim();
+  const phone    = document.getElementById('reg-phone').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const errEl    = document.getElementById('reg-error');
+  const okEl     = document.getElementById('reg-success');
+
+  errEl.classList.remove('show'); okEl.classList.remove('show');
+  if (!name || !email || !password) { errEl.textContent = 'Name, email & password are required!'; errEl.classList.add('show'); return; }
+  if (password.length < 6) { errEl.textContent = 'Password must be at least 6 characters!'; errEl.classList.add('show'); return; }
+
+  setLoading('register-btn', true, '🚀 &nbsp;Create Account');
+  try {
+    const cred = await auth.createUserWithEmailAndPassword(email, password);
+    // Save profile to Firestore
+    await db.collection('users').doc(cred.user.uid).set({
+      name, email, phone,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    await cred.user.updateProfile({ displayName: name });
+    okEl.textContent = '🎉 Registered successfully! Please sign in.';
+    okEl.classList.add('show');
+    document.getElementById('reg-name').value = '';
+    document.getElementById('reg-email').value = '';
+    document.getElementById('reg-phone').value = '';
+    document.getElementById('reg-password').value = '';
+    setTimeout(() => document.querySelectorAll('.auth-tab')[0].click(), 1600);
+  } catch(e) {
+    errEl.textContent = firebaseError(e.code);
+    errEl.classList.add('show');
+  }
+  setLoading('register-btn', false, '🚀 &nbsp;Create Account');
+});
+
+/* ============================================================
+   FIREBASE AUTH — LOGIN
+   ============================================================ */
+document.getElementById('login-btn').addEventListener('click', async () => {
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errEl    = document.getElementById('login-error');
+
+  errEl.classList.remove('show');
+  if (!email || !password) { errEl.textContent = 'Email and password required!'; errEl.classList.add('show'); return; }
+
+  setLoading('login-btn', true, '🔑 &nbsp;Sign In');
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+    // onAuthStateChanged will handle the rest
+  } catch(e) {
+    errEl.textContent = firebaseError(e.code);
+    errEl.classList.add('show');
+    setLoading('login-btn', false, '🔑 &nbsp;Sign In');
+  }
+});
+
+/* ============================================================
+   AUTH STATE OBSERVER
+   ============================================================ */
+auth.onAuthStateChanged(user => {
+  setLoading('login-btn', false, '🔑 &nbsp;Sign In');
+  if (user) {
+    currentUser = user;
+    const displayName = user.displayName || user.email.split('@')[0];
+    document.getElementById('nav-username').textContent = displayName;
+    document.getElementById('firebase-info').style.display = 'flex';
+    cart = JSON.parse(localStorage.getItem('svb_cart') || '[]');
+    renderMenu(currentCat);
+    updateCartUI();
+    showPage('dashboard-page');
+    showToast(`Welcome, ${displayName}! 🎉`);
+  } else {
+    currentUser = null;
+    showPage('auth-page');
+  }
+});
+
+/* ============================================================
+   LOGOUT
+   ============================================================ */
+document.getElementById('logout-btn').addEventListener('click', async () => {
+  await auth.signOut();
+  localStorage.removeItem('svb_cart');
+  cart = [];
+  showToast('Logged out. See you soon! 👋', '🚪');
+});
+
+/* ============================================================
+   FIREBASE ERROR MESSAGES
+   ============================================================ */
+function firebaseError(code) {
+  const map = {
+    'auth/email-already-in-use':    'This email is already registered!',
+    'auth/invalid-email':           'Invalid email address.',
+    'auth/weak-password':           'Password is too weak.',
+    'auth/user-not-found':          'No account found with this email.',
+    'auth/wrong-password':          'Incorrect password.',
+    'auth/too-many-requests':       'Too many attempts. Try again later.',
+    'auth/network-request-failed':  'Network error. Check your connection.',
+    'auth/invalid-api-key':         '⚠️ Firebase API Key invalid. Please update firebaseConfig in index.html.',
+    'auth/configuration-not-found': '⚠️ Firebase not configured. Please update firebaseConfig in index.html.',
+  };
+  return map[code] || `Error: ${code}`;
+}
+
+/* ============================================================
+   MENU RENDER
+   ============================================================ */
+function renderMenu(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  const items = cat === 'all' ? MENU : MENU.filter(i => i.cat === cat);
+  document.getElementById('items-count').textContent = `${items.length} item${items.length !== 1 ? 's' : ''}`;
+  document.getElementById('menu-grid').innerHTML = items.map(item => `
+    <div class="menu-card">
+      <div class="card-emoji">
+        <span>${item.emoji}</span>
+        <span class="card-badge ${item.bc}">${item.badge}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${item.name}</div>
+        <div class="card-desc">${item.desc}</div>
+        <div class="card-footer">
+          <div class="card-price">₹${item.price} <span>/ piece</span></div>
+          <button class="add-btn" onclick="addToCart(${item.id})">＋</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('.cat-btn').forEach(btn =>
+  btn.addEventListener('click', () => renderMenu(btn.dataset.cat))
+);
+
+/* ============================================================
+   CART
+   ============================================================ */
+function addToCart(id) {
+  const item = MENU.find(i => i.id === id);
+  if (!item) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty++;
+  else cart.push({ id: item.id, name: item.name, emoji: item.emoji, price: item.price, qty: 1 });
+  localStorage.setItem('svb_cart', JSON.stringify(cart));
+  updateCartUI();
+  showToast(`${item.emoji} ${item.name} added!`);
+}
+
+function changeQty(id, delta) {
+  const idx = cart.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  localStorage.setItem('svb_cart', JSON.stringify(cart));
+  updateCartUI();
+  renderCartItems();
+}
+
+function clearCart() {
+  cart = [];
+  localStorage.removeItem('svb_cart');
+  updateCartUI();
+  renderCartItems();
+  showToast('Cart cleared!', '🗑️');
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-total').textContent  = total;
+}
+
+function renderCartItems() {
+  const el = document.getElementById('cart-items-list');
+  if (!cart.length) {
+    el.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><div>Your cart is empty</div><div style="font-size:.78rem;color:#aaa">Add items from the menu!</div></div>`;
+    return;
+  }
+  el.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="ci-emoji">${item.emoji}</div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</div>
+      </div>
+      <div class="ci-controls">
+        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id}, +1)">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* Cart open/close */
+document.getElementById('cart-btn').addEventListener('click', () => {
+  renderCartItems();
+  document.getElementById('cart-panel').classList.add('open');
+  document.getElementById('cart-overlay').classList.add('open');
+});
+function closeCart() {
+  document.getElementById('cart-panel').classList.remove('open');
+  document.getElementById('cart-overlay').classList.remove('open');
+}
+document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+document.getElementById('cart-overlay').addEventListener('click', closeCart);
+document.getElementById('clear-cart-btn').addEventListener('click', clearCart);
+
+/* ============================================================
+   CHECKOUT — Save order to Firestore
+   ============================================================ */
+document.getElementById('checkout-btn').addEventListener('click', async () => {
+  if (!cart.length) { showToast('Your cart is empty!', '⚠️'); return; }
+  if (!currentUser)  { showToast('Please login first!', '⚠️'); return; }
+
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  try {
+    /* Save to Firestore → collection: "orders" */
+    const docRef = await db.collection('orders').add({
+      userId:    currentUser.uid,
+      userName:  currentUser.displayName || currentUser.email,
+      userEmail: currentUser.email,
+      items:     cart,
+      total,
+      status:    'Confirmed',
+      placedAt:  firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    document.getElementById('order-id').textContent          = docRef.id.slice(0, 10).toUpperCase();
+    document.getElementById('order-total-modal').textContent = `₹${total}`;
+    document.getElementById('order-modal').classList.add('open');
+
+    cart = [];
+    localStorage.removeItem('svb_cart');
+    updateCartUI();
+    closeCart();
+  } catch(e) {
+    showToast('Order failed: ' + e.message, '❌');
+  }
+});
+
+document.getElementById('order-modal-ok').addEventListener('click', () => {
+  document.getElementById('order-modal').classList.remove('open');
+  showToast('Thank you for your order! 🎉');
+});
+
+</script>
+</body>
+</html>
